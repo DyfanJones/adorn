@@ -8,18 +8,12 @@ test_that("S3 methods can be decorated inline and for generics", {
   area.sq <- plus1 %@% function(x, ...) x$side^2
   expect_equal(area(structure(list(side = 3), class = "sq")), 10)
 
-  # Methods must be visible from the top level, as in a script or package.
-  assign(
-    "describe_pt",
-    plus1 %@% function(x, ...) UseMethod("describe_pt"),
-    envir = globalenv()
-  )
-  assign("describe_pt.default", function(x, ...) 1, envir = globalenv())
-  on.exit(rm(
-    list = c("describe_pt", "describe_pt.default"),
-    envir = globalenv()
-  ))
-  expect_equal(get("describe_pt", globalenv())(0), 2)
+  # A decorated generic looks up methods from the wrapper's frame, so define the
+  # decorator next to them, as in a script.
+  inc <- decorator(function(f, ...) f(...) + 1)
+  describe_pt <- inc %@% function(x, ...) UseMethod("describe_pt")
+  describe_pt.default <- function(x, ...) 1
+  expect_equal(describe_pt(0), 2)
 })
 
 test_that("decorate() decorates an existing S3 method", {

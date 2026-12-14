@@ -1,10 +1,16 @@
 Package: adorn
 Title: A Framework for Writing and Applying Function Decorators
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: 
     person("Dyfan", "Jones", , "dyfan.r.jones@gmail.com", role = c("aut", "cre"))
-Description: A framework for creating function decorators in R. Decorators
-    can be applied to functions and to S3, S4, S7 and R6 methods.
+Description: A framework for creating function decorators. A decorator wraps a
+    function to change or extend its behaviour without changing its code, so
+    that behaviour shared by many functions can be written once and reused. No
+    decorators are built in; instead, ordinary functions can be turned into
+    decorators that run on every call, keep state between calls and take
+    parameters. Decorators can be stacked, inspected and removed. In addition
+    to functions, methods of 'S3', 'S4', 'S7' and 'R6' classes can be
+    decorated, either as they are defined or afterwards.
 License: MIT + file LICENSE
 URL: https://dyfanjones.github.io/adorn/, https://github.com/DyfanJones/adorn
 BugReports: https://github.com/DyfanJones/adorn/issues
